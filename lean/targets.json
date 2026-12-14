@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "310e6f5c5e3e6ddadd214f8b22f43e351cd63e55e109ca08fcd0e94720ae6dcd",
-      "source": {
-        "revision": "1514cc06397c17eb028ca7cdd4778f8de774dcc9",
-        "path": "README.md",
-        "sha256": "e098fdd0a9fd7fecced2d8cbab4c5abaf61e4ef9b9c20e39b588fae15d2539a2",
-        "authors": [
-          "Daniel McNulty",
-          "Stefan Weigert"
-        ],
-        "locator": "Conjecture Six dot Two, subsection Six dot Ten, page forty-eight.",
-        "prior_credit": "McNulty and Weigert pose the conjecture. They credit Aschbacher, Childs and Wocjan and Grassl, McNulty, Mišta and Paterek for weak unextendibility within the Weyl operator construction. The review reports exact low-dimensional cases and gives the dimension-six Fourier result in Theorem Seven dot Six."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $d\\ge 2$ that is not a prime power, let $p$ be its least prime divisor and put $\\mu=p+1$. The conjecture asserts that the orthonormal eigenbases of\n\\[\nZ,\\qquad XZ^a\\quad (a=0,1,\\ldots,\\mu-2)\n\\]\nform an unextendible family of $\\mu$ pairwise mutually unbiased bases of $\\mathbb{C}^d$. That is, there is no further orthonormal basis of $\\mathbb{C}^d$ mutually unbiased to every one of these eigenbases.",
@@ -36,7 +23,44 @@
           "title": "循环 Heisenberg–Weyl 本征基族的不可延拓性",
           "value": "该猜想将判定在每个非素数幂复维数中，标准循环本征基族是否已达到不能再加入一组互无偏基的极大性。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "d = 2、4、9 属于素数幂而被前提排除。最小合资格维数 d = 6 给出三组。d = 15 给出四组。d = 16 仍被排除，d = 18 进入范围。移位把 e_(d−1) 送到 e₀。最末的正算子编号 p 给出幂次 p−1。",
+        "correspondence": {
+          "conclusion": "原题指定的 μ 个算子各有一组标准正交本征基。基族两两互无偏，且不存在同一复空间中与指定基族的每一组均互无偏的额外标准正交基。",
+          "correspondence": "Target 第 3 至 14 行定义标准正根与矩阵元。第 16 至 30 行定义 Hermite 内积、正交归一、逐列本征方程和平方重叠。第 33 至 39 行依次给出维数、选定算子的本征基见证、不同基之间的条件与整基延拓的否定。算子谱简单，因此任一允许的本征基见证给出相同的基向量射线，重排及单位相位保持所有重叠条件。",
+          "definitions": "式 (A.7) 规定全局循环移位 X 和相位 Z。定义 1.1 的式 (1.2) 规定每个跨基向量对的平方重叠等于 1/d。第 47 页第 6.10 节以能否附加一整组互无偏基定义可延拓，并在定义 6.4 区分单位向量条件及算子类条件。https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=47 https://arxiv.org/pdf/2410.23997v2#page=98",
+          "hypotheses": "全称量化满足 d ≥ 2 且并非正指数素数幂的自然数 d。每个 d 独立确定最小素因子 p、全局 Weyl 算子和 μ = p+1。",
+          "reviewer": "site-review-cVbQC3Bn4fX06SOOLMnDMKgWFKj8QV-yq2HsDRlCyH4",
+          "scope": "审查覆盖冻结修订 1 的原文、Target 与登记归功。综述的 10.8 询问张量构造的延拓，10.10 询问达到 nice 上界的基族能否添加一个共同无偏向量。第 79 页将 6.2 指认为另一个问题，并指明其 Heisenberg–Weyl 算子在全空间上定义。https://arxiv.org/pdf/2410.23997v2#page=78 https://arxiv.org/pdf/2410.23997v2#page=79",
+          "source_statement": "Daniel McNulty 与 Stefan Weigert 在《Mutually Unbiased Bases in Composite Dimensions – A Review》arXiv:2410.23997v2 第 6.10 节、第 48 页左栏提出 Conjecture 6.2。原句断言，对每个复合维数 d = ∏ᵢ pᵢⁿⁱ，令 μ = 1 + minᵢ pᵢ，则 Z、X、XZ、XZ²、…、XZ^(μ−2) 的本征基构成 μ 组不可延拓的互无偏基。第 3 页式 (1.5) 规定复合维数至少有两个不同素因子。https://arxiv.org/pdf/2410.23997v2#page=1 https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=48"
+        },
+        "dependencies": "Target 导入 Mathlib，使用自然数的 minFac、有限索引、复指数、矩阵、有限和、共轭及平方模。语义校核依赖素因数分解、单位根及有限维复谱定理。综述报告低维结果，所给材料中全维数延拓结论的形式证明或反例声明仍待提供。https://arxiv.org/pdf/2410.23997v2#page=48 https://arxiv.org/pdf/2410.23997v2#page=55 https://arxiv.org/pdf/2410.23997v2#page=56 https://arxiv.org/pdf/2410.23997v2#page=79",
+        "domains": "维数取所有至少有两个不同素因子的整数。算子指标为 0 到 p，基向量及其坐标均按 0 到 d−1 编号。向量、算子与本征值均在复数上，平方模和 1/d 均为实数。",
+        "evidence": {
+          "audit_sha256": "05aaaf27ff4bd389ce332e307b3b75d7dbe330ed25f1fd495cb45f6bcef82ca9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "083025112d50258c963204e3eeee8294e01f5b70132b244bb4181439fcfcddc7"
+        },
+        "nonvacuity": "最小正例 d = 6 的 Z、X、XZ 分别有标准正交本征基。Z 的坐标基与 X 的 Fourier 基互无偏，XZ 的本征基由该 Fourier 基乘单位对角相位得到。配合 Weyl 共轭关系，三组互无偏条件可实现。对任意合资格 d，该关系同样保证指定族的本征基存在及两两互无偏。",
+        "preparer": "site-publication-1514cc06397c17eb028ca7cdd4778f8de774dcc9",
+        "reviewer": "site-review-cVbQC3Bn4fX06SOOLMnDMKgWFKj8QV-yq2HsDRlCyH4",
+        "source_sha256": "e098fdd0a9fd7fecced2d8cbab4c5abaf61e4ef9b9c20e39b588fae15d2539a2",
+        "target_digest": "310e6f5c5e3e6ddadd214f8b22f43e351cd63e55e109ca08fcd0e94720ae6dcd"
+      },
+      "source": {
+        "authors": [
+          "Daniel McNulty",
+          "Stefan Weigert"
+        ],
+        "locator": "Conjecture Six dot Two, subsection Six dot Ten, page forty-eight.",
+        "path": "README.md",
+        "prior_credit": "McNulty and Weigert pose the conjecture. They credit Aschbacher, Childs and Wocjan and Grassl, McNulty, Mišta and Paterek for weak unextendibility within the Weyl operator construction. The review reports exact low-dimensional cases and gives the dimension-six Fourier result in Theorem Seven dot Six.",
+        "revision": "1514cc06397c17eb028ca7cdd4778f8de774dcc9",
+        "sha256": "e098fdd0a9fd7fecced2d8cbab4c5abaf61e4ef9b9c20e39b588fae15d2539a2"
+      },
+      "state": "ready",
+      "target_digest": "310e6f5c5e3e6ddadd214f8b22f43e351cd63e55e109ca08fcd0e94720ae6dcd"
     }
   }
 }
