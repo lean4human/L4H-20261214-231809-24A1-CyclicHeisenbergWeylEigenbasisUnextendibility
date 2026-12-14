@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "d = 0、1 违反下界。d = 2、4、9 和 16 各满足某个正指数素数幂表示。d = 6、12、18 包含两个不同素因子，均满足前提。",
+      "clause": "dimension",
+      "conclusion": "Lean 全称量词保留论文所说的每个 composite 维数，包括重复素因子的非素数幂。",
+      "definitions": "对于 d ≥ 2，其唯一素因数分解中每个出现的素数带正指数。只有一个不同素因子时恰有 d = p^k，故给定的否定条件等价于至少有两个不同素因子。",
+      "dependencies": "Nat.Prime、自然数次幂和算术基本定理。",
+      "hypotheses": "整数 d ≥ 2 唯一对应一个自然数。排除式使用 Nat.Prime p、0 < k 与等式 d = p^k。原文的维数约定来自第 3 页式 (1.4)、(1.5)。",
+      "nonvacuity": "d = 6 = 2·3 和 d = 15 = 3·5 给出两种不同最小素因子的合资格维数。",
+      "quantifiers": "对所有自然数 d 作全称量化，再依次引入 2 ≤ d 和正指数素数幂不存在的假设。素数 p 与指数 k 均在否定存在式内。",
+      "scope_and_credit": "README 第 5 行和 Target 第 33 行。维数范围取 McNulty 与 Weigert 的明示约定。第 48 页另录的九维例子属于素数幂，适用第 3 页的排除条件。https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=48",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p = 2 时 b 取 0、1、2，共三个索引。p = 3 时 b 取 0、1、2、3，共四个索引。",
+      "clause": "family-size",
+      "conclusion": "族恰有 μ 个索引。两两互无偏进一步保证每个索引给出不同的基，原因是若两组共享一条射线，则它们在该射线上的向量对的平方重叠为 1，而 1/d < 1。",
+      "definitions": "d ≥ 2 时 Nat.minFac d 是其最小素因子 p。Fin (p+1) 有 p+1 个元素，从 0 到 p。",
+      "dependencies": "Nat.minFac、Fin 的基数和 Target 第 36 行的两两互无偏要求。",
+      "hypotheses": "维数的前提已在存在式外给定。p 至少为 2，且由 d 唯一决定。",
+      "nonvacuity": "d = 6 和 d = 15 分别实现三组和四组。对不同素数 p<q，d = pq 的基族大小为 p+1。",
+      "quantifiers": "每个合资格 d 要有一个由 Fin (Nat.minFac d + 1) 索引的基族，每组含 d 个 d 维复向量。",
+      "scope_and_credit": "README 第 5 行和 Target 第 34 行。数量公式出自 Conjecture 6.2。https://arxiv.org/pdf/2410.23997v2#page=48",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "j = d−1 时移到第 0 行。j = 0 时相位为 1。b = 1 时正号分支相位恒为 1，给出 X。",
+      "clause": "cyclic-shift-and-phase",
+      "conclusion": "列 j 给出对 eⱼ 的作用。零号算子作用为 Z。正号算子先乘 Z^(b−1) 的列相位，再用 X 循环移到下一坐标，等于 XZ^(b−1)。",
+      "definitions": "mcnultyWeigertWeylRoot 是 exp(2πi/d)。b = 0 时第 j 列唯一的非零项位于第 j 行，等于 ωʲ。b > 0 时第 j 列唯一的非零项位于余数 (j+1) mod d 对应的行，等于 ω^((b−1)j)。",
+      "dependencies": "Complex.exp、Complex.I、实数 π 的复嵌入、自然数取余和矩阵的列约定。",
+      "hypotheses": "d ≥ 2 保证分母非零、余数落在 0 到 d−1 之间，且 ω 是本原 d 次单位根。",
+      "nonvacuity": "d = 6 时，零号算子送 e₁ 到 ωe₁，第一号送 e₅ 到 e₀，第二号送 e₅ 到 ω⁵e₀。",
+      "quantifiers": "固定每个合资格 d 与合法 b，矩阵的元素由所有行 i 和列 j 决定。",
+      "scope_and_credit": "README 第 19 行和 Target 第 3 至 14 行。算子约定出自附录 A.4 式 (A.7)，第 79 页说明 6.2 使用全局算子。https://arxiv.org/pdf/2410.23997v2#page=79 https://arxiv.org/pdf/2410.23997v2#page=98",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小正索引 b = 1 给出 a = 0，最大 b = p 给出 a = p−1。",
+      "clause": "operator-list",
+      "conclusion": "完整枚举 Z 与 XZ^a，a = 0,1,…,μ−2，并且每项只出现一次。Z 是对角算子，各 XZ^a 的第 1 列相位 ω^a 互异。",
+      "definitions": "对正索引自然数减法 b−1 是通常的整数差，逆映射是 a ↦ a+1。故斜率范围为 0 ≤ a ≤ p−1，而 p−1 = μ−2。",
+      "dependencies": "Nat.minFac、Fin 的上界、自然数减法和本原单位根的幂次互异性。",
+      "hypotheses": "p 是该 d 的最小素因子。所有算子都作用于同一个全局坐标空间。",
+      "nonvacuity": "d = 15 给出 Z、X、XZ、XZ²，和原文的十五维四基实例所列算子一致。",
+      "quantifiers": "固定 d 后，遍历 b ∈ Fin (p+1)，以 b = 0 取 Z，以 1 ≤ b ≤ p 取 XZ^(b−1)。",
+      "scope_and_credit": "README 第 7 行和 Target 第 7 至 14 行。算子清单是 Conjecture 6.2 的固定数据。https://arxiv.org/pdf/2410.23997v2#page=48 https://arxiv.org/pdf/2410.23997v2#page=98",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "同一单位向量的内积为 1。不同坐标向量的内积为 0。",
+      "clause": "hermitian-inner-product",
+      "conclusion": "内积在第一槽共轭线性，在第二槽线性。标准坐标向量满足 ⟨eᵢ,eⱼ⟩ = δᵢⱼ。交换两个向量只会共轭内积，故平方重叠对称。",
+      "definitions": "Fin d → ℂ 给出全部 d 个复坐标。复数的 star 取共轭，故和式为 ∑ₖ conj(uₖ)vₖ，即标准 Hermite 内积。",
+      "dependencies": "复数共轭、Finset.univ 和有限和。",
+      "hypotheses": "u、v 属于同一复空间，求和范围是完整坐标集。",
+      "nonvacuity": "在 d = 6 取 u = i e₀、v = e₀，内积为 −i，可区分共轭所作用的槽。",
+      "quantifiers": "对每一维数和任意两个向量 u、v，内积枚举每个 k ∈ Fin d。",
+      "scope_and_credit": "README 第 17 行和 Target 第 16 至 17 行。第 3 页以标准复态内积表达互无偏，第 98 页使用标准坐标基。https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=98",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "X 对应 a = 0，此时 c = 1，本征基为 Fourier 基。Z 的本征基为坐标基，允许单位相位和重排。",
+      "clause": "orthonormal-eigenbases",
+      "conclusion": "标准正交本征基存在。Z 的 d 个本征值互异。对 U = XZ^a，e₀、Ue₀、…、U^(d−1)e₀ 是坐标向量的非零倍数，并且 U^d = cI，其中 c = ∏ⱼ ω^(aj) ≠ 0。因此最小多项式和特征多项式均为 t^d−c。该多项式在 ℂ 中有 d 个单根，故本征基中的射线由算子确定。改变次序或单位相位保持后续条件。",
+      "definitions": "Gram 矩阵为单位矩阵，矩阵作用逐坐标写作 ∑ₖ Aᵢₖ vⱼ,ₖ = λⱼ vⱼ,ᵢ。d 个标准正交向量线性独立，且组成 d 维空间的一组基。",
+      "dependencies": "有限维线性代数、复数上的酉谱定理、带非零权的循环置换和本原单位根。",
+      "hypotheses": "Z 是单位对角矩阵，XZ^a 是带单位模权的循环置换矩阵，二者均为酉矩阵。",
+      "nonvacuity": "d = 6 时坐标基、Fourier 基以及由循环加权移位的酉谱分解得到的 XZ 本征基，分别实现三个算子要求。",
+      "quantifiers": "第 35 行对每个 b 要求第 22 至 27 行的本征基谓词。基内正交归一遍历所有向量指标 i、j。每个 j 有一个复本征值，并对所有坐标 i 使用同一个本征值。",
+      "scope_and_credit": "README 第 5 行和 Target 第 19 至 27 行。Target 第 35 行把谓词施用于每个指定算子。综述第 48 页指明本征基族，第 56 页识别六维 XZ 的本征向量。https://arxiv.org/pdf/2410.23997v2#page=48 https://arxiv.org/pdf/2410.23997v2#page=56 https://arxiv.org/pdf/2410.23997v2#page=98",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d = 6 时等式右端为实数 1/6。两指标可以同号，因为 i、j 索引不同基中的向量。",
+      "clause": "unbiased-overlaps",
+      "conclusion": "每个跨基向量对有相同的平方重叠。从标准正交性，固定 u 对另一组的平方重叠之和为 1，故该共同值必为 1/d。",
+      "definitions": "Complex.normSq z = z.re² + z.im² = |z|²。右端显式在实数中取 1 除以 d。",
+      "dependencies": "Complex.normSq、Hermite 内积、实数除法和标准正交基展开。",
+      "hypotheses": "环境维数 d ≥ 2。供比较的两组向量由本征基要求或候选基要求保证标准正交。",
+      "nonvacuity": "坐标基与离散 Fourier 基之间的每个内积模为 1/√d，代入即得 1/d。",
+      "quantifiers": "固定任意两组基后，对两组中的每个 i、j 要求等式。第 36 行对每对不同索引调用此谓词，第 39 行对候选额外基亦调用此谓词。",
+      "scope_and_credit": "README 第 21 行和 Target 第 29 至 30 行。条件来自论文第 3 页定义 1.1 的式 (1.2)。https://arxiv.org/pdf/2410.23997v2#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "相同索引由 b ≠ c 排除。有 Z 的算子对使用因子 ω。两正索引的差达到 p−1 时仍与 d 互素。",
+      "clause": "pairwise-mutual-unbiasedness",
+      "conclusion": "若 UV = qVU 且 q 本原，V 将 U 的一条本征射线逐次送过全部 d 条射线。对 V 的任一单位本征向量，酉性保证它与相邻 U 射线的平方重叠相同。总和为 1，故所有重叠均为 1/d。于是每对不同的指定本征基互无偏。",
+      "definitions": "记 U(a) = XZ^a。Weyl 关系给出 ZU(a) = ωU(a)Z 和 U(a)U(c) = ω^(a−c)U(c)U(a)。若 0 ≤ a,c ≤ p−1 且 a ≠ c，则 1 ≤ |a−c| < p，故 gcd(|a−c|,d) = 1。",
+      "dependencies": "Weyl 交换关系、最小素因子、酉性、本征射线与标准正交基的平方重叠之和。",
+      "hypotheses": "指定算子酉且谱简单，两种算子对的交换因子分别是 ω 与 ω^(a−c)，均为本原 d 次单位根。",
+      "nonvacuity": "d = 6 的三个算子产生三对无序基对。就 X 与 XZ 而言，因子 ω⁻¹ 是本原六次单位根。",
+      "quantifiers": "遍历全部有序的不同基索引 b、c，再由 mcnultyWeigertUnbiased 遍历两基的全部向量对。共轭对称说明反向的有序对给出同一数学要求。",
+      "scope_and_credit": "README 第 9 行和 Target 第 36 行。此条核对 Conjecture 6.2 中 MU bases 的两两条件。https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=48 https://arxiv.org/pdf/2410.23997v2#page=98",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "只对部分指定基无偏的候选基不满足全称条件。仅有一个向量时，整基存在式需要额外的轨道论证。d = 6 的整基排除已有强不可延拓结果。",
+      "clause": "no-additional-basis",
+      "conclusion": "第 37 至 39 行正好表达第 47 页的整基不可延拓。对这组特殊算子，还有独立的等价推导。若存在共同无偏单位向量 v，则在 Z 的坐标基下 |vⱼ|² = 1/d。因为 ZUₐZ⁻¹ = ωUₐ，Z 置换每组 Uₐ 本征基的射线，也保持自己的坐标射线，所以各 Z^k v 仍共同无偏。对 0 ≤ k,ℓ<d，其内积为 d⁻¹∑ⱼω^((ℓ−k)j) = δₖℓ，因而轨道给出一组候选延拓基。反之，任何延拓基的一个向量就是共同无偏向量。",
+      "definitions": "额外基由 d 个带复坐标的向量表示。Gram 条件保证它们组成整个空间的标准正交基。若额外基与任何原基相同至重排及单位相位，则某个重叠为 1，故互无偏条件已保证它是额外的一组。",
+      "dependencies": "标准正交基的有限维刻画和互无偏谓词。补充等价使用简单谱、Weyl 共轭关系和有限单位根求和。",
+      "hypotheses": "必须保留指定的 μ 组基。候选基的唯一自身条件是标准正交。其无偏性逐一相对于给定族检验。 README 第 21 行明确说明候选范围是同一复空间中的所有标准正交基。",
+      "nonvacuity": "对 d = 6，候选类型包含坐标基、Fourier 基以及所有六阶酉矩阵的列。前两者各与族中一组有平方重叠 1，从而各自不能作为延拓。定理 7.6 和第 56 页对 XZ 的识别提供该维数的实质排除。",
+      "quantifiers": "在同一 d 与同一见证基族内，否定存在任意 extra : Fin d → Fin d → ℂ，使 extra 标准正交并对每个 b 都互无偏。对每个 b，互无偏谓词又遍历两组的全部向量对。",
+      "scope_and_credit": "README 第 9 行和 Target 第 37 至 39 行。第 47 页定义整基延拓，第 48 页把它用于指定族。算子基内的弱不可延拓结论由综述援引文献 21 和 165。https://arxiv.org/pdf/2410.23997v2#page=47 https://arxiv.org/pdf/2410.23997v2#page=48 https://arxiv.org/pdf/2410.23997v2#page=55 https://arxiv.org/pdf/2410.23997v2#page=56",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "083025112d50258c963204e3eeee8294e01f5b70132b244bb4181439fcfcddc7",
+  "repository": "lean4human/L4H-20261214-231809-24A1-CyclicHeisenbergWeylEigenbasisUnextendibility",
+  "reviewer_operation": "site-review-cVbQC3Bn4fX06SOOLMnDMKgWFKj8QV-yq2HsDRlCyH4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-231809-24A1-CyclicHeisenbergWeylEigenbasisUnextendibility 对应管理登记 6b2079312b3d673d088924a1。固定审查为修订 1、源提交 1514cc06397c17eb028ca7cdd4778f8de774dcc9，状态 awaiting_review。review-envelope.json 的 HTTP 200 正文与 review-context.json 相同。README 第 1、5 至 9、13、17 至 21 行分别与登记和实施请求的标题、陈述、来源、假设逐字相同。中文陈述、来源及假设在实施请求和登记中一致。冻结 Target、实施件 Target、登记和实施请求解码后的 leanStatement 逐字节相等，均含末尾换行。重算 SHA-256 为 310e6f5c5e3e6ddadd214f8b22f43e351cd63e55e109ca08fcd0e94720ae6dcd。\n\n固定 PDF 与提取文本的 SHA-256 分别为 a655fecb11ebf5be1293ae6cf264942ad060acf252b7ca79c6ef95971e1df620 和 afad2e89ea40f55cf6556d0985f66c39f05e273e92e356acf4eefcd5ffc17daa。从 PDF 重新提取的布局文本摘要与提供的文本相同。首页标记 arXiv 版本二、2026 年 3 月 26 日，并署名 Daniel McNulty 与 Stefan Weigert。猜想在印刷及 PDF 第 48 页左栏。实施说明 evidence.md 第 3 行写作右栏，同页编号和引文正文准确。第 3 页的维数约定和互无偏条件、第 47 页的整基延拓定义、第 98 页的全局算子定义覆盖原句依赖。第 79 页再次指向 Conjecture 6.2，并确认算子定义在全空间。https://arxiv.org/pdf/2410.23997v2#page=1 https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=47 https://arxiv.org/pdf/2410.23997v2#page=48 https://arxiv.org/pdf/2410.23997v2#page=79 https://arxiv.org/pdf/2410.23997v2#page=98\n\n登记的原猜想条目和 targetRegistration 都归功于 McNulty 与 Weigert。综述 §6.10 将弱不可延拓的构造引至文献 21（Aschbacher、Childs、Wocjan）与文献 165（Grassl、McNulty、Mišta、Paterek），并以文献 165 支持 d = 10、12、14 的强不可延拓。同段报告 d = 9、15 的四基不可延拓。第 55 至 56 页用定理 7.6 和 XZ 本征向量的识别涵盖 d = 6，其中综述记载 Björck 与 Fröberg 的循环根工作、Grassl 的重新发现及后续分析。第 79 页报告已确认至十五维。按第 3 页定义，这一范围包含 d = 6、10、12、14、15。九维例子属于素数幂背景。文献 165 的低维范围按综述核对。https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=48 https://arxiv.org/pdf/2410.23997v2#page=55 https://arxiv.org/pdf/2410.23997v2#page=56 https://arxiv.org/pdf/2410.23997v2#page=79 https://doi.org/10.1103/PhysRevA.95.012118\n\n所给实施件定义了上述冻结命题。此前来源评审和固定 Trureturing 档案涉及六维任意四组基问题 10.2，永久题号尾段为 296F-NoFourMutuallyUnbiasedBasesInDimensionSix。档案 Git blob 重算为 d78c6f6bd85a4a1b108d1af2e9d2b2c62d89a74c，与两个来源身份文件一致。实施证据列出的秩一投影、层析、概率和相位声明是带各自输入条件的辅助结果。所给实施目录未提供 6.2 的全维数证明、否证或 Solution.lean。本次支持的是源码静态对应、完整题域与归功。https://github.com/the-omega-institute/trureturing/blob/d1f19d91799a70de9ae97b2476a2b1c202010dad/Problems/mub-six-fourth-basis.md\n\n按指定 remark3Item2 请求及其同目录响应核对实际接受格式。response.json 为 HTTP 200，after.json 的状态为 submitted，披露记录为 accepted，且其 id 等于响应的 x-request-id。原请求移去 agentDisclosure、按键排序并紧凑序列化得到 SHA-256 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，等于 disclosure.json 的 requestDigest。本文沿用已接受的键、值类型与 supported 和 matches 枚举。双语 reading 各只有三个纯文字字段。每个 excerpt 和 lean_fragment 分别在本席冻结 README 与 Target 中完成逐字节核对。",
+  "source_digest": "e098fdd0a9fd7fecced2d8cbab4c5abaf61e4ef9b9c20e39b588fae15d2539a2",
+  "target_id": "proposition"
+}
