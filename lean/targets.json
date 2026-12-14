@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-231809-24A1-CyclicHeisenbergWeylEigenbasisUnextendibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "310e6f5c5e3e6ddadd214f8b22f43e351cd63e55e109ca08fcd0e94720ae6dcd",
+      "source": {
+        "revision": "1514cc06397c17eb028ca7cdd4778f8de774dcc9",
+        "path": "README.md",
+        "sha256": "e098fdd0a9fd7fecced2d8cbab4c5abaf61e4ef9b9c20e39b588fae15d2539a2",
+        "authors": [
+          "Daniel McNulty",
+          "Stefan Weigert"
+        ],
+        "locator": "Conjecture Six dot Two, subsection Six dot Ten, page forty-eight.",
+        "prior_credit": "McNulty and Weigert pose the conjecture. They credit Aschbacher, Childs and Wocjan and Grassl, McNulty, Mišta and Paterek for weak unextendibility within the Weyl operator construction. The review reports exact low-dimensional cases and gives the dimension-six Fourier result in Theorem Seven dot Six."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $d\\ge 2$ that is not a prime power, let $p$ be its least prime divisor and put $\\mu=p+1$. The conjecture asserts that the orthonormal eigenbases of\n\\[\nZ,\\qquad XZ^a\\quad (a=0,1,\\ldots,\\mu-2)\n\\]\nform an unextendible family of $\\mu$ pairwise mutually unbiased bases of $\\mathbb{C}^d$. That is, there is no further orthonormal basis of $\\mathbb{C}^d$ mutually unbiased to every one of these eigenbases.",
+          "title": "Unextendibility of the cyclic Heisenberg–Weyl eigenbases",
+          "value": "The conjecture would determine whether the canonical cyclic eigenbasis family is maximal under adjoining another mutually unbiased basis in every complex dimension outside the prime powers."
+        },
+        "zh": {
+          "statement": "对每个满足 $d\\ge 2$ 且并非素数幂的整数 $d$，令 $p$ 为其最小素因子，并令 $\\mu=p+1$。猜想断言\n\\[\nZ,\\qquad XZ^a\\quad (a=0,1,\\ldots,\\mu-2)\n\\]\n的标准正交本征基构成一族 $\\mu$ 组两两互无偏且不可延拓的基。也就是说，$\\mathbb{C}^d$ 中不存在另一组与这些本征基逐一互无偏的标准正交基。",
+          "title": "循环 Heisenberg–Weyl 本征基族的不可延拓性",
+          "value": "该猜想将判定在每个非素数幂复维数中，标准循环本征基族是否已达到不能再加入一组互无偏基的极大性。"
+        }
+      }
+    }
+  }
 }
